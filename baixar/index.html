@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baixar o Martelinho Pro</title>
+<meta name="description" content="Baixe o Martelinho Pro: orçamento de martelinho de ouro com o carro em 3D, agenda, caixa e simulador.">
+<meta property="og:title" content="Martelinho Pro · IPDRX">
+<meta property="og:description" content="Orçamento de martelinho de ouro com o carro em 3D. Baixe grátis e teste 7 dias.">
+<meta property="og:image" content="https://ipdrx.com.br/img/01-home.webp">
+<!-- LINK ÚNICO DE DOWNLOAD (30/11/2026): iPhone vai direto para a App Store, Android direto para o Google Play,
+     computador vê os dois botões e o link da versão de computador. Os ?utm_... da campanha passam para as lojas. -->
+<script>
+(function(){
+  var ua = navigator.userAgent || "", q = location.search.replace(/^\?/, "");
+  var IOS = "https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212";
+  var AND = "https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro" + (q ? "&referrer=" + encodeURIComponent(q) : "");
+  var ehIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (ehIOS) location.replace(IOS + (q ? "?" + q.split("&").filter(function(p){return /^(ct|pt|mt)=/.test(p)}).join("&") : ""));
+  else if (/Android/i.test(ua)) location.replace(AND);
+})();
+</script>
+<style>
+body{margin:0;background:#0b0b0c;color:#f2f2f2;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:440px;margin:0 auto;padding:40px 16px;text-align:center}
+img.l{height:34px;width:auto}
+h1{font-size:24px;margin:24px 0 8px}
+p{color:#a8a8b3;margin:0 0 22px}
+a.b{display:block;margin:12px 0;padding:16px;border-radius:14px;background:#F5B800;color:#141000;font-weight:800;text-decoration:none}
+a.b.g{background:#2a2a31;color:#f2f2f2}
+</style>
+</head>
+<body>
+<div class="w">
+  <img class="l" src="/img/ipdrx-logo-branca.png" alt="IPDRX">
+  <h1>Baixe o Martelinho Pro</h1>
+  <p>Orçamento com o carro em 3D, agenda, caixa e simulador. Teste grátis por 7 dias.</p>
+  <a class="b" href="https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212">Baixar no iPhone</a>
+  <a class="b" href="https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro">Baixar no Android</a>
+  <a class="b g" href="https://app.ipdrx.com.br">Usar no computador</a>
+</div>
+</body>
+</html>
