@@ -810,5 +810,24 @@ planos();
 fetch("https://vakoammvzbybptukvqnr.supabase.co/functions/v1/assinar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "planos" }) })
   .then((r) => r.json()).then((j) => { if (j.planos && j.planos.length) { PLANOS = j.planos; planos(); } }).catch(() => {});
 </script>
+<!-- 01/12/2026: no celular, os botões "Testar grátis" levam direto para a loja (mesma lógica de /baixar).
+     No computador continuam indo para app.ipdrx.com.br. Links de /assinar não mudam. -->
+<script>
+(function(){
+  var ua = navigator.userAgent || "", q = location.search.replace(/^\?/, "");
+  var ehIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var ehAnd = /Android/i.test(ua);
+  if (!ehIOS && !ehAnd) return;
+  var loja = ehIOS
+    ? "https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212" + (q ? "?" + q.split("&").filter(function(p){return /^(ct|pt|mt)=/.test(p)}).join("&") : "")
+    : "https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro" + (q ? "&referrer=" + encodeURIComponent(q) : "");
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href");
+    if (h === "https://app.ipdrx.com.br/" || h === "https://app.ipdrx.com.br") { e.preventDefault(); location.href = loja; }
+  }, true);
+})();
+</script>
 </body>
 </html>
