@@ -8,36 +8,68 @@
 <meta property="og:title" content="Martelinho Pro · IPDRX">
 <meta property="og:description" content="Orçamento de martelinho de ouro com o carro em 3D. Baixe grátis e teste 7 dias.">
 <meta property="og:image" content="https://ipdrx.com.br/img/01-home.webp">
-<!-- LINK ÚNICO DE DOWNLOAD (30/11/2026): iPhone vai direto para a App Store, Android direto para o Google Play,
-     computador vê os dois botões e o link da versão de computador. Os ?utm_... da campanha passam para as lojas. -->
-<script>
-(function(){
-  var ua = navigator.userAgent || "", q = location.search.replace(/^\?/, "");
-  var IOS = "https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212";
-  var AND = "https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro" + (q ? "&referrer=" + encodeURIComponent(q) : "");
-  var ehIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (ehIOS) location.replace(IOS + (q ? "?" + q.split("&").filter(function(p){return /^(ct|pt|mt)=/.test(p)}).join("&") : ""));
-  else if (/Android/i.test(ua)) location.replace(AND);
-})();
-</script>
+<!-- LINK ÚNICO DE DOWNLOAD (30/11/2026): iPhone vai para a App Store, Android para o Google Play,
+     computador vê os botões e o link da versão de computador. Os ?utm_... da campanha passam para as lojas.
+     02/12 (Ney): o celular vê por 1,5 s o aviso "7 DIAS GRÁTIS" antes de ir para a loja, e cada visita/clique
+     é contado (tabela baixar_cliques: só o tipo e a origem da campanha, nenhum dado pessoal). -->
 <style>
 body{margin:0;background:#0b0b0c;color:#f2f2f2;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:440px;margin:0 auto;padding:40px 16px;text-align:center}
+.w{max-width:440px;margin:0 auto;padding:36px 16px;text-align:center}
 img.l{height:34px;width:auto}
-h1{font-size:24px;margin:24px 0 8px}
-p{color:#a8a8b3;margin:0 0 22px}
+.selo{display:inline-block;margin:22px 0 4px;padding:10px 18px;border-radius:999px;background:#F5B800;color:#141000;font-weight:900;font-size:22px;letter-spacing:.5px}
+.sub{color:#f2f2f2;font-weight:700;margin:6px 0 2px}
+h1{font-size:22px;margin:18px 0 6px}
+p{color:#a8a8b3;margin:0 0 18px}
 a.b{display:block;margin:12px 0;padding:16px;border-radius:14px;background:#F5B800;color:#141000;font-weight:800;text-decoration:none}
 a.b.g{background:#2a2a31;color:#f2f2f2}
+#indo{color:#a8a8b3;font-size:14px;min-height:20px}
 </style>
 </head>
 <body>
 <div class="w">
   <img class="l" src="/img/ipdrx-logo-branca.png" alt="IPDRX">
+  <div class="selo">7 DIAS GRÁTIS</div>
+  <div class="sub">Não paga nada hoje. Cancela quando quiser.</div>
   <h1>Baixe o Martelinho Pro</h1>
-  <p>Orçamento com o carro em 3D, agenda, caixa e simulador. Teste grátis por 7 dias.</p>
-  <a class="b" href="https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212">Baixar no iPhone</a>
-  <a class="b" href="https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro">Baixar no Android</a>
-  <a class="b g" href="https://app.ipdrx.com.br">Usar no computador</a>
+  <p>Orçamento com o carro em 3D, agenda, caixa e simulador.</p>
+  <div id="indo"></div>
+  <a class="b" id="bIos" href="https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212">Baixar no iPhone</a>
+  <a class="b" id="bAnd" href="https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro">Baixar no Android</a>
+  <a class="b g" id="bWeb" href="https://app.ipdrx.com.br">Usar no computador</a>
 </div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "", q = location.search.replace(/^\?/, "");
+  var IOS = "https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212";
+  var AND = "https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro" + (q ? "&referrer=" + encodeURIComponent(q) : "");
+  var iosQ = q ? "?" + q.split("&").filter(function(p){return /^(ct|pt|mt)=/.test(p)}).join("&") : "";
+  var ehIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var ehAnd = /Android/i.test(ua);
+  // origem da campanha (utm_source/utm_campaign), curta; nada pessoal
+  var m = q.match(/(?:^|&)utm_(?:campaign|source)=([^&]{1,40})/);
+  var origem = m ? decodeURIComponent(m[1]).slice(0, 40) : (/FBAN|FBAV|Instagram/i.test(ua) ? "instagram/facebook" : null);
+  function contar(tipo){
+    try {
+      return fetch("https://vakoammvzbybptukvqnr.supabase.co/rest/v1/baixar_cliques", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": "sb_publishable_iH3ezfgUVLDC1qAR3k9Lew_cvJOpPSV", "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ tipo: tipo, origem: origem })
+      }).catch(function(){});
+    } catch (e) { return Promise.resolve(); }
+  }
+  document.getElementById("bIos").href = IOS + iosQ;
+  document.getElementById("bAnd").href = AND;
+  document.getElementById("bIos").addEventListener("click", function(){ contar("botao_iphone"); });
+  document.getElementById("bAnd").addEventListener("click", function(){ contar("botao_android"); });
+  document.getElementById("bWeb").addEventListener("click", function(){ contar("botao_web"); });
+  var destino = ehIOS ? IOS + iosQ : ehAnd ? AND : null;
+  contar(ehIOS ? "iphone" : ehAnd ? "android" : "computador");
+  if (destino) {
+    // mostra o "7 dias grátis" por 1,5 s e vai para a loja; se o celular não abrir a loja, os botões continuam aí
+    document.getElementById("indo").textContent = "Abrindo a " + (ehIOS ? "App Store" : "Play Store") + "…";
+    setTimeout(function(){ location.href = destino; }, 1500);
+  }
+})();
+</script>
 </body>
 </html>
