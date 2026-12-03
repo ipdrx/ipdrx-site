@@ -18,6 +18,8 @@ body{margin:0;background:#0b0b0c;color:#f2f2f2;font:16px/1.45 system-ui,-apple-s
 img.l{height:34px;width:auto}
 .selo{display:inline-block;margin:22px 0 4px;padding:10px 18px;border-radius:999px;background:#F5B800;color:#141000;font-weight:900;font-size:22px;letter-spacing:.5px}
 .sub{color:#f2f2f2;font-weight:700;margin:6px 0 2px}
+.pres{margin:14px auto 0;padding:10px 14px;border-radius:12px;border:1px solid rgba(46,204,113,.55);background:rgba(46,204,113,.12);color:#7dffb0;font-weight:700;font-size:16px;max-width:340px}
+.pres b{color:#fff}
 h1{font-size:22px;margin:18px 0 6px}
 p{color:#a8a8b3;margin:0 0 18px}
 a.b{display:block;margin:12px 0;padding:16px;border-radius:14px;background:#F5B800;color:#141000;font-weight:800;text-decoration:none}
@@ -30,6 +32,8 @@ a.b.g{background:#2a2a31;color:#f2f2f2}
   <img class="l" src="/img/ipdrx-logo-branca.png" alt="IPDRX">
   <div class="selo">7 DIAS GRÁTIS</div>
   <div class="sub">Não paga nada hoje. Cancela quando quiser.</div>
+  <!-- 03/12 (Ney): incentivo do cadastro. O cupom chega por e-mail depois de confirmar a conta (nunca dentro do app). -->
+  <div class="pres">🎁 Criou a conta, ganhou <b>50% OFF</b> no curso online</div>
   <h1>Baixe o Martelinho Pro</h1>
   <p>Orçamento com o carro em 3D, agenda, caixa e simulador.</p>
   <div id="indo"></div>
@@ -67,7 +71,7 @@ a.b.g{background:#2a2a31;color:#f2f2f2}
   if (destino) {
     // mostra o "7 dias grátis" por 1,5 s e vai para a loja; se o celular não abrir a loja, os botões continuam aí
     document.getElementById("indo").textContent = "Abrindo a " + (ehIOS ? "App Store" : "Play Store") + "…";
-    setTimeout(function(){ location.href = destino; }, 1500);
+    setTimeout(function(){ location.href = destino; }, 2300); // 03/12: um pouco mais, para dar tempo de ler o presente
   }
 })();
 </script>
