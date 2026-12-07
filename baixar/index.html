@@ -6,7 +6,7 @@
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2569764703213861');fbq('track','PageView');
-document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(a&&/apps\.apple\.com|play\.google\.com|app\.ipdrx\.com\.br/.test(a.href||''))fbq('track','Lead');},true);
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(a&&/apps\.apple\.com|play\.google\.com|app\.ipdrx\.com\.br|^market:|^itms-apps:/.test(a.href||''))fbq('track','Lead');},true);
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2569764703213861&ev=PageView&noscript=1"/></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -76,9 +76,19 @@ a.b.g{background:#2a2a31;color:#f2f2f2}
   var destino = ehIOS ? IOS + iosQ : ehAnd ? AND : null;
   contar(ehIOS ? "iphone" : ehAnd ? "android" : "computador");
   if (destino) {
-    // mostra o "7 dias grátis" por 1,5 s e vai para a loja; se o celular não abrir a loja, os botões continuam aí
+    // DIRETO PARA O APLICATIVO DA LOJA (07/12, Ney: "clicou, caiu direto"). Antes: esperava 2,3 s e abria o SITE da
+    // Play Store dentro do navegador do Instagram/Facebook, onde a pessoa não está logada no Google e não consegue
+    // instalar (1.193 visitas Android -> 34 instalações). Agora abre na hora o APP da loja (market:// e itms-apps://);
+    // se o celular não abrir em 1,2 s, cai no endereço normal; os botões continuam aí e também abrem o app da loja.
+    var APP = ehIOS ? "itms-apps://apps.apple.com/app/id6832973212" + iosQ
+                    : "market://details?id=com.ipdrx.martelinhopro" + (q ? "&referrer=" + encodeURIComponent(q) : "");
+    document.getElementById(ehIOS ? "bIos" : "bAnd").href = APP;
     document.getElementById("indo").textContent = "Abrindo a " + (ehIOS ? "App Store" : "Play Store") + "…";
-    setTimeout(function(){ location.href = destino; }, 2300); // 03/12: um pouco mais, para dar tempo de ler o presente
+    // "visita" = a loja abriu de verdade (a página saiu da frente). Serve para medir se o caminho funciona.
+    var saiu = false;
+    document.addEventListener("visibilitychange", function(){ if (document.hidden && !saiu) { saiu = true; contar("visita"); } });
+    setTimeout(function(){ try { location.href = APP; } catch (e) {} }, 150);
+    setTimeout(function(){ if (!saiu && !document.hidden) location.href = destino; }, 1400);
   }
 })();
 </script>
