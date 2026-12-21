@@ -12,9 +12,9 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <title>Martelinho Pro · IPDRX — o app do martelinho de ouro</title>
-<meta name="description" content="Orçamento com carro 3D e a sua logo, preço certo com lucro, agenda com alarme, caixa do mês e simulador de treino. O app do martelinho de ouro. Teste 7 dias grátis.">
+<meta name="description" content="Orçamento com carro 3D e a sua logo, preço certo com lucro, agenda com alarme, caixa do mês e simulador de treino. O app do martelinho de ouro. teste 14 dias grátis.">
 <meta property="og:title" content="Martelinho Pro — o app do martelinho de ouro">
-<meta property="og:description" content="Pare de cobrar no chute. Orçamento com a sua logo, agenda com alarme e caixa do mês. Teste 7 dias grátis.">
+<meta property="og:description" content="Pare de cobrar no chute. Orçamento com a sua logo, agenda com alarme e caixa do mês. teste 14 dias grátis.">
 <meta property="og:image" content="https://ipdrx.com.br/img/video-capa.webp">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,10 +409,10 @@ p.mu,p.lead{max-width:600px}
     <h1 class="luzw">Você domina o martelinho.<br><span class="gold">Agora domine o seu negócio.</span></h1>
     <p class="lead">Orçamento com a <b>sua logo</b>, que o seu cliente <b>aprova e assina</b>. Agenda que te avisa a cada carro. Controle de tudo que entra e sai. E um <b>simulador de amassados</b>.</p>
     <div class="ctas">
-      <a class="btn g" href="https://app.ipdrx.com.br/">Testar 7 dias grátis →</a>
+      <a class="btn g" href="https://app.ipdrx.com.br/">Testar 14 dias grátis →</a>
       <a class="btn o" href="#como">Ver como funciona</a>
     </div>
-    <div class="selos"><span>✓ <b>7 dias grátis</b>, com tudo liberado</span><span>✓ Celular + computador</span><span>✓ Funciona sem internet</span></div>
+    <div class="selos"><span>✓ <b>14 dias grátis</b>, com tudo liberado</span><span>✓ Celular + computador</span><span>✓ Funciona sem internet</span></div>
   </div>
   <div class="hz"><div class="phone" data-telas="01-home,03-carro,07-preco-lucro,09-agenda,12-caixa"></div>
     <div class="notif n0"><div class="ic" style="background:#25D366"><svg viewBox="0 0 70 70" width="38" height="38"><path d="M35 14a20 20 0 00-17.3 30l-2.7 10 10.3-2.7A20 20 0 1035 14z" fill="#fff"/></svg></div><div><div style="display:flex"><b>Marcos Vieira</b><span class="ag">agora</span></div><div class="tx">Pode fazer! Aprovado o orçamento da Hilux 👍</div></div></div>
@@ -514,10 +514,10 @@ p.mu,p.lead{max-width:600px}
 
 <section id="planos" style="text-align:center"><div class="w">
   <span class="eyebrow rv">Planos</span>
-  <h2 class="rv luzw" style="margin-top:12px">Comece hoje. <span class="gold">Teste 7 dias grátis.</span></h2>
+  <h2 class="rv luzw" style="margin-top:12px">Comece hoje. <span class="gold">teste 14 dias grátis.</span></h2>
   <div class="ciclo rv"><button id="cAnual" class="on">Anual<small>12x sem juros · mais barato</small></button><button id="cMensal">Mensal<small>cancele quando quiser</small></button></div>
   <div class="planos rv" id="planosLista"></div>
-  <p class="gratis rv">Ainda não decidiu? <a href="https://app.ipdrx.com.br/">Crie seu acesso e teste 7 dias grátis</a>, com tudo liberado e sem cartão.</p>
+  <p class="gratis rv">Ainda não decidiu? <a href="https://app.ipdrx.com.br/">Crie seu acesso e teste 14 dias grátis</a>, com tudo liberado e sem cartão.</p>
   <p class="mu" style="font-size:13px">Cartão de crédito (até 12x sem juros no anual) · Pix · Boleto · Pagamento seguro pelo Asaas</p>
 </div></section>
 
@@ -555,7 +555,7 @@ p.mu,p.lead{max-width:600px}
 
 <audio id="musica" src="img/musica.mp3" loop preload="none"></audio>
 <button class="som" id="som" aria-label="Ligar ou desligar o som">🔊</button>
-<div class="fixa" id="fixa"><a class="btn g" href="https://app.ipdrx.com.br/">Testar 7 dias grátis →</a></div>
+<div class="fixa" id="fixa"><a class="btn g" href="https://app.ipdrx.com.br/">Testar 14 dias grátis →</a></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -733,10 +733,10 @@ let autoCalc = true;
   setInterval(() => { const c = $("calc").getBoundingClientRect(); if (!autoCalc || c.bottom < 0 || c.top > innerHeight) return; const [pr, tp] = cenas[i++ % cenas.length]; vai($("preco"), pr); vai($("tempo"), tp); }, 1900); })();
 
 let PLANOS = [
-  { id: "pro-anual", nome: "Profissional", ciclo: "anual", preco_mes: 39.9, modulos: ["orc", "age", "cx"] },
-  { id: "pro-mensal", nome: "Profissional", ciclo: "mensal", preco_mes: 49.9, modulos: ["orc", "age", "cx"] },
-  { id: "prime-anual", nome: "Prime", ciclo: "anual", preco_mes: 59.9, modulos: ["orc", "age", "cx", "sim"] },
-  { id: "prime-mensal", nome: "Prime", ciclo: "mensal", preco_mes: 69.9, modulos: ["orc", "age", "cx", "sim"] },
+  { id: "pro-anual", nome: "Profissional", ciclo: "anual", preco_mes: 6.99, modulos: ["orc", "age", "cx"] },
+  { id: "pro-mensal", nome: "Profissional", ciclo: "mensal", preco_mes: 10.99, modulos: ["orc", "age", "cx"] },
+  { id: "prime-anual", nome: "Prime", ciclo: "anual", preco_mes: 19.99, modulos: ["orc", "age", "cx", "sim"] },
+  { id: "prime-mensal", nome: "Prime", ciclo: "mensal", preco_mes: 19.99, modulos: ["orc", "age", "cx", "sim"] },
 ];
 let ciclo = "anual";
 const MOD = [["orc", "Orçamento com carro 3D e a sua logo"], ["orc", "Preço certo: valor da hora e aviso de lucro"], ["age", "Agenda com alarme e check-in com fotos"], ["cx", "Caixa e fechamento do mês"], ["sim", "Simulador de treino em peças 3D"]];
